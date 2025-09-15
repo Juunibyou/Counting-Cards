@@ -25,5 +25,45 @@ public class CardShuffler {
     return copy;
   }
 
+  //Removal Shuffle
+  public int[] removalShuffle(int[] array){
+    int n = array.length;
+    int[] copy = Arrays.copyOf(array, n);
+    int[] shuffled = new int[n];
+
+    int m = n;
+    int index = 0;
+
+    while (m > 0){
+      int i = rand.nextInt(m);
+      shuffled[index++] = copy[i];
+
+      for (int j = i; j < m-1; j++){
+        copy[j] = copy[j+1];
+      }
+
+      m--;
+    }
+    return shuffled;
+  }
+
+//Fisher-Yates
+  public void yatesShuffle(int[] array){
+    int m = array.length;
+
+    while (m > 0){
+      int i = rand.nextInt(m);
+      m--;
+
+      //swap
+      int temp = array[m];
+      array[m] = array[i];
+      array[i] = temp;
+    }
+  }
+
+  public void print(int[] array){
+    System.out.println(Arrays.toString(array));
+  }
   
 }
